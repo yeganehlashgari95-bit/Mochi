@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7c3aed"><meta name="description" content="مدیریت آفلاین و همگام‌سازی حسابداری موچی">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+<title>موچی | مدیریت شراکت</title>
+</head>
+<body>
+<header><div><h1>🍡 موچی</h1><p>مدیریت تولید، فروش و شراکت ۵۰/۵۰</p></div><div><span id="syncStatus">آفلاین</span><button id="installBtn" class="secondary hidden">نصب</button></div></header>
+<main>
+<section id="auth" class="panel"><h2>ورود به حساب</h2><p>برای همگام‌سازی بین دو گوشی، هر شریک یک حساب داشته باشد.</p>
+<form id="authForm"><input id="email" type="email" placeholder="ایمیل" required><input id="password" type="password" placeholder="رمز عبور" required><button type="submit">ورود / ثبت‌نام</button></form><small id="authMsg"></small></section>
+
+<section id="app" class="hidden">
+<div class="topbar"><div><b id="userLabel"></b><small id="businessLabel">کسب‌وکار مشترک</small></div><button id="logoutBtn" class="secondary">خروج</button></div>
+<div class="cards"><div class="card">فروش<strong id="salesTotal">۰</strong></div><div class="card">هزینه<strong id="expenseTotal">۰</strong></div><div class="card">سود خالص<strong id="profitTotal">۰</strong></div><div class="card">سهم سود هر نفر<strong id="profitShare">۰</strong></div></div>
+<nav class="tabs"><button data-tab="expenses" class="active">هزینه</button><button data-tab="sales">فروش</button><button data-tab="production">تولید</button><button data-tab="inventory">موجودی</button><button data-tab="settlement">تسویه</button><button data-tab="backup">پشتیبان</button></nav>
+
+<section class="panel tab-panel active" id="expenses"><h2>ثبت هزینه</h2><form id="expenseForm" class="grid"><input name="title" placeholder="شرح" required><input name="amount" type="number" min="0" placeholder="مبلغ تومان" required><select name="category"><option>مواد اولیه</option><option>بسته‌بندی</option><option>تجهیزات</option><option>ارسال</option><option>تبلیغات</option><option>سایر</option></select><select name="paidBy"><option value="me">من</option><option value="partner">شریک</option></select><input name="date" type="date" required><button>ثبت</button></form><div id="expensesList"></div></section>
+
+<section class="panel tab-panel" id="sales"><h2>ثبت فروش</h2><form id="saleForm" class="grid"><input name="title" placeholder="مشتری/سفارش" required><input name="quantity" type="number" min="1" placeholder="تعداد" required><input name="amount" type="number" min="0" placeholder="مبلغ تومان" required><input name="date" type="date" required><button>ثبت</button></form><div id="salesList"></div></section>
+
+<section class="panel tab-panel" id="production"><h2>ثبت تولید</h2><form id="productionForm" class="grid"><input name="batch" placeholder="بچ تولید" required><input name="quantity" type="number" min="1" placeholder="تعداد موچی" required><input name="cost" type="number" min="0" placeholder="هزینه بچ تومان" required><input name="date" type="date" required><button>ثبت</button></form><div id="productionList"></div></section>
+
+<section class="panel tab-panel" id="inventory"><h2>موجودی</h2><form id="inventoryForm" class="grid"><input name="name" placeholder="نام ماده/بسته‌بندی" required><input name="quantity" type="number" step="0.01" placeholder="مقدار" required><input name="unit" placeholder="واحد: کیلو، عدد..." required><input name="min" type="number" step="0.01" placeholder="حداقل موجودی"><button>ثبت/به‌روزرسانی</button></form><div id="inventoryList"></div></section>
+
+<section class="panel tab-panel" id="settlement"><h2>تسویه شرکا</h2><div id="settlementDetails"></div></section>
+
+<section class="panel tab-panel" id="backup"><h2>پشتیبان و همگام‌سازی</h2><p>اطلاعات آفلاین در IndexedDB ذخیره می‌شود و پس از اتصال، رکوردهای تغییرکرده برای همگام‌سازی ارسال می‌شوند.</p><button id="exportBtn">خروجی JSON</button><label class="fileButton">ورود JSON<input id="importFile" type="file" accept="application/json"></label><hr><button id="createBusinessBtn">ساخت کسب‌وکار مشترک</button><input id="businessIdInput" placeholder="Business ID برای پیوستن"><button id="joinBusinessBtn">پیوستن به کسب‌وکار</button><small id="businessMsg"></small></section>
+</section>
+</main>
+<script type="module" src="app.js"></script>
+</body></html>
